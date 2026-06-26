@@ -1,0 +1,96 @@
+# Edu-SRC-Hunter 用户名字典 (教育行业专属)
+# 用途: 弱口令爆破的用户名列表
+# 格式: 每行一个用户名, #开头为注释
+
+# ===== P0: 管理类 (最高优先级) =====
+admin
+administrator
+root
+system
+manager
+superadmin
+sysadmin
+webmaster
+dbadmin
+itadmin
+netadmin
+
+# ===== P1: 教育行业角色类 (edu特色) =====
+jiaowu
+xiaozhang
+xiaoban
+xinxizhongxin
+librarian
+tushuguan
+jiaowuchu
+caiwuchu
+renshichu
+xuegongban
+yanjiusheng
+houqin
+teacher
+student
+dean
+principal
+
+# ===== P2: 测试/开发类 =====
+test
+guest
+demo
+dev
+develop
+deploy
+operator
+service
+monitor
+debug
+
+# ===== P3: 常见英文用户名 =====
+alex
+bob
+charlie
+david
+edward
+frank
+george
+henry
+ivan
+jack
+kevin
+leo
+mike
+nick
+oscar
+paul
+quentin
+ryan
+steve
+tom
+
+# ===== P4: 中文拼音常见测试账号 =====
+zhangsan
+lisi
+wangwu
+zhaoliu
+sunqi
+zhouba
+wujiu
+zhengshi
+chenyi
+liuer
+
+# ===== P5: 系统内置账户 =====
+apache
+mysql
+postgres
+oracle
+nginx
+ftp
+mail
+backup
+git
+ci
+jenkins
+nexus
+nacos
+druid

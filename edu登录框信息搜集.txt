@@ -1,0 +1,159 @@
+site:edu.cn ( "默认密码" OR "学号" OR "⼯号")
+
+site:edu.cn intext:操作⼿册|使⽤⼿册|操作视频|使⽤视频|演示视频|⽩⽪书
+
+
+site:ac.cn intext:管理|后台|登陆|⽤户名|密码|系统|帐号|操作⼿册|使⽤⼿册|操作视频|使
+⽤视频|演示视频|⽩⽪书
+
+
+EDU默认密码：111111、000000、123123、123456、654321、666666、身份证后六位
+
+
+┌─────────────────────────────────────────────────────────────┐
+│           EDU 账号公开信息来源地图                            │
+├──────┬───────┬──────┬──────┬──────┬──────┬──────┬──────────┤
+│ 学籍  │ 科研  │ 竞赛  │ 奖助  │ 招聘  │ 论坛  │ 泄露  │ 社工  │
+│ 信息  │ 成果  │ 名单  │ 公示  │ 信息  │ 社区  │ 数据库 │工程   │
+│      │       │      │      │      │      │      │      │
+│学号+ │作者ID│参赛者│获奖者│教师工│注册用│历史泄│钓鱼/  │
+│姓名  │学号   │学号  │学号  │号+姓名│户名   │露事件 │伪装  │
+└──────┴───────┴──────┴──────┴──────┴──────┴──────┴──────────┘
+
+═══ 学号格式提取 ═══
+
+#登录账号密码组合
+site:suse.edu.cn 初始密码
+
+#一些配置搜索
+intext:+网站
+site            #指定域名
+inurl           #URL中存在的关键字的网页
+intext          #网页正文中的关键字
+intitle         #网页标题中关键字
+filetype        #指定文件类型
+link            #搜索一个网页的链接
+info            #查找指定站点的一些基本信息
+cache           #显示页面缓存
+site:baidu.com -www    #搜索子域名
+intitle:index.of       #目录遍历
+error | warning         #错误信息
+login |logon           #后台
+username | userid |employee.ID | "your username is"  #用户名
+password |passcode |"your password is"  #密码
+admin | administrator  #后台管理
+-ext:html -ext:asp -ext:php #从搜索结果中除去常见的文件，有趣的信息就会浮出水面
+inurl:temp inurl:tmp inurl:backup inurl:bak  #临时文件和备份
+filetype:txt filetype:bak filetype:sql       #敏感文件
+inurl:nqt.php intitle:"Network Query Tool"  #搜索网络查询工具
+filetype:txt  账号
+intitle:hacked by   #查找被黑的网站
+intitle:Password:  inurl:aspx  #密码重设页面
+intitle:aspxshell filetype:aspx  #查找webshell
+inurl:https://trello.com AND intext:@qq.com AND intext:password  #搜索trello.com 泄露的密码
+inurl:https://trello.com AND intext:ssh AND intext:password
+site:github.com AND intext:ftp AND intext:password
+site:www.example.com asmx/xml
+site:hackseo.net intext:管理|后台|登陆|用户名|密码|验证码|系统|帐号|manage|admin|login|system|登入|logon
+site:hackseo.net inurl:login|admin|manage|manager|admin_login|login_admin|system
+site:hackseo.net intitle:管理|后台|登陆|
+site:hackseo.net intext:验证码
+
+
+
+# 学号直接出现在页面中（最常见）
+site:cuit.edu.cn "2024" intext:"学号" OR intext:"202400"
+site:cuit.edu.cn "学号：" -filetype:pdf
+site:cuit.edu.cn "2024级" intext:"名单"
+
+# 学生名单/公示
+site:cuit.edu.cn ("公示" OR "名单") ("学生" OR "本科生")
+site:cuit.edu.cn ("奖学金" OR "助学金" OR "评优") ("公示" OR "名单")
+
+#身份证
+site:xxx.edu.cn intext 身份证 fitetype:pdf     /xls /doc
+site:xx.edu.cn filetype:xls 学号 身份证
+site:{中文：改变域名名称}身份证 "网站关键功能title"
+site:{中文：改变域名名称}身份证 "网站关键功能title" fitetype:pdf     /xls /doc
+site:xxx.edu.cn “sfz” filetype:pdf /xls /doc
+"中文名字" "身份证" fitetype:pdf     /xls /doc
+site:XXX.edu.cn "学号" "姓名"
+
+
+# 毕业生信息
+site:cuit.edu.cn "毕业生" "名单" OR "公示"
+site:cuit.edu.cn "学位" "授予" "公示"
+
+# 教师信息
+site:cuit.edu.cn ("教师" OR "教职工") ("简介" OR "名录" OR "通讯录")
+
+# 具体子站搜索
+site:xxzx.cuit.edu.cn          ← 信息中心
+site:ywtb.cuit.edu.cn         ← 一表通(密码修改系统)
+site:lib.cuit.edu.cn           ← 图书馆
+site:jwc.cuit.edu.cn           ← 教务处
+site:xsc.cuit.edu.cn           ← 学生处
+
+
+
+# 具体子站搜索
+site:xxzx.cuit.edu.cn          ← 信息中心
+site:ywtb.cuit.edu.cn         ← 一表通(密码修改系统)
+site:lib.cuit.edu.cn           ← 图书馆
+site:jwc.cuit.edu.cn           ← 教务处
+site:xsc.cuit.edu.cn           ← 学生处
+
+
+CUIT 高价值公示页面类型:
+
+═══ 必搜的公示关键词 ═══
+
+1. 转专业公示 → 含 学号+姓名+原专业+转入专业
+   Google: site:cuit.edu.cn "转专业" "公示" "学号"
+   
+2. 奖学金/助学金公示 → 含 学号+姓名+困难等级
+   Google: site:cuit.edu.cn ("奖学金" OR "助学金") "公示" "学号"
+   
+3. 推免研究生公示 → 含 学号+姓名+综合成绩
+   Google: site:cuit.edu.cn "推免" OR "免试" "研究生" "公示"
+   
+4. 优秀毕业生公示 → 含 学号+姓名+专业
+   Google: site:cuit.edu.cn "优秀毕业生" "公示" "学号"
+   
+5. 困难学生认定 → 含 学号+姓名+家庭情况
+   Google: site:cuit.edu.cn "困难学生" "认定" "公示"
+   
+6. 竞赛获奖公示 → 含 学号+姓名+指导老师
+   Google: site:cuit.edu.cn ("挑战杯" OR "互联网+" OR "数学建模") "公示"
+
+7. 党员发展公示 → 含 学号+姓名+班级
+   Google: site:cuit.edu.cn ("党员" OR "发展对象") "公示"
+   
+8. 违纪处分公示 → 含 学号+姓名+处分原因
+   Google: site:cuit.edu.cn ("处分" OR "通报") "公示"
+
+
+很多公示以 PDF 形式发布:
+
+site:cuit.edu.cn filetype:pdf "学号"
+site:cuit.edu.cn filetype:pdf "名单"
+site:cuit.edu.cn filetype:pdf "公示"
+site:cuit.edu.cn filetype:xls "学生"
+site:cuit.edu.cn filetype:xlsx "名单"
+
+知网/CNKI:
+  搜索 "成都信息工程大学" + 论文作者
+  → 作者单位通常含学号或可反查
+
+GitHub/Gitee:
+  搜索 cuit.edu.cn 或 CUIT
+  → 学生作业代码可能含学号注释
+
+CSDN/博客园:
+  搜索 CUIT + 学号
+  → 学生发帖可能暴露学号
+
+QQ群/贴吧:
+  成信大/成都信息工程大学 吧
+  → 可能有学生分享的信息
+

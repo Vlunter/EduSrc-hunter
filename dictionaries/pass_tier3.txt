@@ -1,0 +1,77 @@
+# Edu-SRC-Hunter Tier3 密码字典 (衍生组合规则)
+# 用途: 第三轮深度爆破,基于用户名+常见模式生成
+# 注意: 此文件为规则描述,需配合支持规则替换的爆破工具使用
+#       或作为手动构造密码的参考
+
+# ===== 规则说明 =====
+# 以下每行代表一个密码生成规则
+# 格式: {变量} + 后缀/前缀/变换
+# 爆破工具如Hydra/Medusa的-L/-P参数可自动应用部分规则
+
+# ===== 用户名衍生规则 =====
+
+{user}
+{user}123
+{user}1234
+{user}12345
+{user}123456
+{user}@123
+{user}!
+{user}!@#
+{user}2024
+{user}2025
+{user}2026
+{user}{user}
+{user}_123
+{user}_admin
+{user}_test
+{user}.123
+{user}-123
+123{user}
+admin_{user}
+root_{user}
+
+# ===== 常见强口令模式(实际常被设为密码) =====
+Admin@2024
+Admin@2025
+Password@1
+Qwer!@#1234
+Asdf1234!
+Zxcv!@#1234
+1qaz@WSX
+2wsx#EDC
+3edc$RFV
+Aa111111
+Qq222222
+Ww333333
+Ee444444
+Rr555555
+Tt666666
+Yy777777
+Uu888888
+Ii999999
+Oo000000
+Pp!!!!!!
+@Admin123
+#Admin123$
+$Admin123^
+&Admin123*
+
+# ===== 特殊字符变体(对同一基础密码) =====
+# 基础: password → 变体:
+password!
+password@
+password#
+password$
+password%
+password^
+Password
+PASSWORD
+pAssword
+paSSword
+PASSword
+Pa$$w0rd
+P@ssw0rd
+p@ssword
+P@ssWord
+p@sSw0rd

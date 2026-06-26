@@ -1,0 +1,60 @@
+# Edu-SRC-Hunter Tier1 密码字典 (极高频弱口令)
+# 用途: 第一轮快速爆破,命中率最高
+# 来源: SecLists Top Passwords + 国内特色 + EDU实战搜集
+
+# ====== EDU教育行业专属默认密码 (来自实战搜集) ======
+# 教务系统/一卡通/OA等系统最常见的初始密码
+111111        # 最常见EDU默认密码(6位相同数字)
+000000        # 常见EDU默认密码
+666666        # EDU常见弱口令
+888888        # EDU常见弱口令
+123123        # EDU高频密码(重复模式)
+654321        # EDU高频密码(倒序)
+1234567890   # 学号长度常用
+20202020     # 年份重复
+20212021     # 年份重复
+20222022     # 年份重复
+
+# ====== 国内通用Top弱口令 ======
+123456
+password
+123456789
+12345678
+12345
+1234567
+admin
+admin123
+admin888
+qwerty
+abc123
+test123
+test
+welcome
+dragon
+master
+letmein
+login
+passw0rd
+iloveyou
+shadow
+football
+baseball
+superman
+trustno1
+sunshine
+princess
+azerty
+qwerty123
+abc123456
+1q2w3e4r
+123qwe
+qwe123
+a123456
+654321
+5201314
+woaini1314
+admin@123
+Admin123
+P@ssw0rd
+Password1
+password123
